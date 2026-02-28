@@ -2,6 +2,9 @@
 
 import { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
+
+// Force dynamic rendering
+export const dynamic = 'force-dynamic'
 import { PLANS, type PlanId } from '@/lib/stripe'
 import { loadStripe } from '@stripe/stripe-js'
 

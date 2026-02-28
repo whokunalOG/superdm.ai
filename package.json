@@ -9,9 +9,9 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@supabase/ssr": "^0.8.0",
-    "@supabase/supabase-js": "^2.97.0",
     "@stripe/stripe-js": "^2.4.0",
+    "@supabase/ssr": "^0.8.0",
+    "@supabase/supabase-js": "^2.98.0",
     "clsx": "^2.1.0",
     "crypto-js": "^4.2.0",
     "jsonwebtoken": "^9.0.3",

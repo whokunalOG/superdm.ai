@@ -5,6 +5,9 @@ import { AutomationList } from '@/components/automations/automation-list'
 import { CreateAutomationButton } from '@/components/automations/create-automation-button'
 import { Automation } from '@/types/automation'
 
+// Force dynamic rendering
+export const dynamic = 'force-dynamic'
+
 export default function AutomationsPage() {
   const [automations, setAutomations] = useState<Automation[]>([])
   const [accounts, setAccounts] = useState<any[]>([])

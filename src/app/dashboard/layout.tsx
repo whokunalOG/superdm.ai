@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   description: 'Manage your Instagram DM automations',
 }
 
+// Force dynamic rendering to avoid build issues
+export const dynamic = 'force-dynamic'
+
 export default function DashboardLayout({
   children,
 }: {

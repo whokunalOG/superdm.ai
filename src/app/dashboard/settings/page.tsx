@@ -3,6 +3,9 @@
 import { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 
+// Force dynamic rendering
+export const dynamic = 'force-dynamic'
+
 interface Profile {
   id: string
   email: string
