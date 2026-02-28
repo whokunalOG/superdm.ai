@@ -1,5 +1,34 @@
 import Link from 'next/link'
 
+// Static data for better performance
+const pricingPlans = [
+  {
+    name: 'Free',
+    price: '$0',
+    period: '/month',
+    features: ['100 DMs/month', '1 automation', 'Basic support'],
+    buttonText: 'Get Started',
+    buttonStyle: 'border border-white/20'
+  },
+  {
+    name: 'Starter',
+    price: '$6',
+    period: '/month',
+    features: ['1,000 DMs/month', '5 automations', 'Priority support', 'Advanced analytics'],
+    buttonText: 'Get Started',
+    buttonStyle: 'border border-white/20'
+  },
+  {
+    name: 'Pro',
+    price: '$18',
+    period: '/month',
+    features: ['Unlimited DMs/month', 'Unlimited automations', '24/7 support', 'Custom features'],
+    buttonText: 'Get Pro',
+    buttonStyle: 'bg-gradient-to-r from-purple-600 to-blue-600',
+    recommended: true
+  }
+]
+
 export default function Home() {
   return (
     <div className="min-h-screen bg-[#0f0f0f] text-white overflow-x-hidden">
@@ -38,7 +67,7 @@ export default function Home() {
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
                 Turn Every{' '}
                 <span className="bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
-                  'Link?'
+                  &quot;Link?&quot;
                 </span>{' '}
                 Comment Into Instant Sales
               </h1>
@@ -83,7 +112,7 @@ export default function Home() {
                   <div className="p-4 bg-white/5 rounded-xl">
                     <div className="text-sm text-gray-400 mb-2">Keyword Trigger</div>
                     <div className="flex items-center gap-2">
-                      <span className="px-3 py-1 rounded-lg bg-purple-500/20 text-purple-400 font-mono">"link"</span>
+                      <span className="px-3 py-1 rounded-lg bg-purple-500/20 text-purple-400 font-mono">&quot;link&quot;</span>
                       <span className="text-gray-500">→</span>
                       <span className="text-sm text-gray-300">Send DM with product link</span>
                     </div>
@@ -137,11 +166,11 @@ export default function Home() {
       <section className="py-24 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl sm:text-4xl font-bold mb-12">
-            You're Losing Followers Every Day
+            You&apos;re Losing Followers Every Day
           </h2>
           <div className="grid sm:grid-cols-2 gap-6">
             {[
-              { icon: '💬', title: 'Missing Comments', desc: 'Hundreds of "link?" comments go unanswered' },
+              { icon: '💬', title: 'Missing Comments', desc: 'Hundreds of &quot;link?&quot; comments go unanswered' },
               { icon: '⏰', title: 'Slow Replies', desc: 'By the time you reply, they have moved on' },
               { icon: '🔗', title: 'Lost Link Clicks', desc: 'Every missed DM is a lost sale opportunity' },
               { icon: '😫', title: 'Manual Effort', desc: 'Spending hours copying and pasting links' },
@@ -291,61 +320,50 @@ export default function Home() {
             <h2 className="text-3xl sm:text-4xl font-bold mb-4">Simple Pricing</h2>
             <p className="text-gray-400">Start free, scale as you grow</p>
           </div>
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            {/* Starter */}
-            <div className="p-8 rounded-2xl bg-white/5 border border-white/10">
-              <h3 className="text-xl font-bold mb-2">Starter</h3>
-              <div className="flex items-baseline gap-1 mb-6">
-                <span className="text-4xl font-bold">₹999</span>
-                <span className="text-gray-500">/month</span>
-              </div>
-              <ul className="space-y-4 mb-8">
-                {['1 Instagram account', '500 DMs/month', '2 keywords', 'Basic analytics', 'Email support'].map((feature, i) => (
-                  <li key={i} className="flex items-center gap-3 text-gray-300">
-                    <svg className="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-              <Link
-                href="/login"
-                className="block w-full py-4 rounded-full border border-white/20 text-center font-semibold hover:bg-white/5 transition-colors"
+          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {pricingPlans.map((plan, index) => (
+              <div
+                key={index}
+                className={`relative p-8 rounded-2xl bg-white/5 border ${
+                  plan.recommended 
+                    ? 'border-purple-500/50 bg-gradient-to-br from-purple-900/50 to-blue-900/50' 
+                    : 'border-white/10'
+                }`}
               >
-                Get Started
-              </Link>
-            </div>
-
-            {/* Pro */}
-            <div className="relative p-8 rounded-2xl bg-gradient-to-br from-purple-900/50 to-blue-900/50 border border-purple-500/50">
-              <div className="absolute -top-4 left-1/2 -translate-x-1/2">
-                <span className="px-4 py-1 rounded-full bg-gradient-to-r from-purple-600 to-blue-600 text-sm font-medium">
-                  Recommended
-                </span>
+                {plan.recommended && (
+                  <div className="absolute -top-4 left-1/2 -translate-x-1/2">
+                    <span className="px-4 py-1 rounded-full bg-gradient-to-r from-purple-600 to-blue-600 text-sm font-medium">
+                      Recommended
+                    </span>
+                  </div>
+                )}
+                <h3 className="text-xl font-bold mb-2">{plan.name}</h3>
+                <div className="flex items-baseline gap-1 mb-6">
+                  <span className="text-4xl font-bold">{plan.price}</span>
+                  <span className="text-gray-500">{plan.period}</span>
+                </div>
+                <ul className="space-y-4 mb-8">
+                  {plan.features.map((feature, i) => (
+                    <li key={i} className="flex items-center gap-3 text-gray-300">
+                      <svg className="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                      </svg>
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href="/login"
+                  className={`block w-full py-4 rounded-full text-center font-semibold transition-opacity ${
+                    plan.recommended 
+                      ? 'bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:opacity-90'
+                      : 'border border-white/20 text-white hover:bg-white/5'
+                  }`}
+                >
+                  {plan.buttonText}
+                </Link>
               </div>
-              <h3 className="text-xl font-bold mb-2">Pro</h3>
-              <div className="flex items-baseline gap-1 mb-6">
-                <span className="text-4xl font-bold">₹1,999</span>
-                <span className="text-gray-500">/month</span>
-              </div>
-              <ul className="space-y-4 mb-8">
-                {['3 Instagram accounts', 'Unlimited DMs', 'Unlimited keywords', 'Advanced analytics', 'Priority support', 'Custom templates'].map((feature, i) => (
-                  <li key={i} className="flex items-center gap-3 text-gray-300">
-                    <svg className="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-              <Link
-                href="/login"
-                className="block w-full py-4 rounded-full bg-gradient-to-r from-purple-600 to-blue-600 text-center font-semibold hover:opacity-90 transition-opacity"
-              >
-                Get Pro
-              </Link>
-            </div>
+            ))}
           </div>
         </div>
       </section>

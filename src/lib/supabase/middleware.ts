@@ -2,23 +2,19 @@ import { createServerClient, type CookieOptions } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
 export async function updateSession(request: NextRequest) {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+
+  // Fast environment check - skip auth if not configured
+  if (!url || !key || url.includes('your_') || key.includes('your_')) {
+    return NextResponse.next()
+  }
+
   let response = NextResponse.next({
     request: {
       headers: request.headers,
     },
   })
-
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-
-  // Check if env vars are missing or still have placeholder values
-  const isValidUrl = url && url.startsWith('http') && !url.includes('your_')
-  const isValidKey = key && key.length > 10 && !key.includes('your_')
-
-  if (!isValidUrl || !isValidKey) {
-    console.warn('Supabase environment variables not configured - skipping auth checks')
-    return response
-  }
 
   const supabase = createServerClient(url, key, {
     cookies: {

@@ -39,6 +39,21 @@ export default function AutomationsPage() {
     fetchData()
   }, [])
 
+  const handleToggle = async (id: string, isActive: boolean) => {
+    try {
+      const res = await fetch(`/api/automations/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ is_active: !isActive }),
+      })
+      
+      if (!res.ok) throw new Error('Failed to toggle automation')
+      fetchData() // Refresh data
+    } catch (err: any) {
+      setError(err.message)
+    }
+  }
+
   const handleDelete = async (id: string) => {
     if (!confirm('Are you sure you want to delete this automation?')) return
     
@@ -48,54 +63,34 @@ export default function AutomationsPage() {
       })
       
       if (!res.ok) throw new Error('Failed to delete automation')
-      
-      setAutomations(automations.filter((a) => a.id !== id))
+      fetchData() // Refresh data
     } catch (err: any) {
-      alert(err.message)
-    }
-  }
-
-  const handleToggle = async (id: string, isActive: boolean) => {
-    try {
-      const res = await fetch(`/api/automations/${id}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ is_active: !isActive }),
-      })
-      
-      if (!res.ok) throw new Error('Failed to update automation')
-      
-      const data = await res.json()
-      setAutomations(
-        automations.map((a) => (a.id === id ? data.automation : a))
-      )
-    } catch (err: any) {
-      alert(err.message)
+      setError(err.message)
     }
   }
 
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-pink-600"></div>
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-500"></div>
       </div>
     )
   }
 
   if (error) {
     return (
-      <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded">
+      <div className="bg-red-500/10 border border-red-500/20 text-red-400 px-4 py-3 rounded">
         Error: {error}
       </div>
     )
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
+    <div className="p-8">
+      <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Automations</h1>
-          <p className="text-gray-500 mt-1">
+          <h1 className="text-3xl font-bold text-white">Automations</h1>
+          <p className="text-gray-400 mt-1">
             Create keyword triggers to automatically send DMs
           </p>
         </div>
@@ -106,10 +101,10 @@ export default function AutomationsPage() {
       </div>
 
       {accounts.length === 0 && (
-        <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-          <p className="text-yellow-800">
+        <div className="bg-yellow-500/10 border border-yellow-500/20 text-yellow-400 rounded-lg p-4 mb-6">
+          <p className="text-yellow-400">
             You need to connect an Instagram account first.{' '}
-            <a href="/dashboard/accounts" className="underline font-medium">
+            <a href="/dashboard/accounts" className="underline font-medium text-yellow-300">
               Connect an account
             </a>
           </p>
