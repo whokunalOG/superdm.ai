@@ -1,0 +1,16 @@
+{
+  "buildCommand": "next build",
+  "devCommand": "next dev",
+  "installCommand": "npm install",
+  "framework": "nextjs",
+  "env": {
+    "NEXT_PUBLIC_APP_URL": "@next_public_app_url",
+    "META_APP_ID": "@meta_app_id",
+    "META_APP_SECRET": "@meta_app_secret",
+    "META_VERIFY_TOKEN": "@meta_verify_token",
+    "NEXT_PUBLIC_SUPABASE_URL": "@next_public_supabase_url",
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY": "@next_public_supabase_anon_key",
+    "SUPABASE_SERVICE_ROLE_KEY": "@supabase_service_role_key",
+    "TOKEN_ENCRYPTION_KEY": "@token_encryption_key"
+  }
+}
